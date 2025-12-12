@@ -650,6 +650,29 @@
         };
 
         let fightsData = [];
+        // Router SPA
+function navigate(path) {
+    history.pushState({}, "", path);
+    handleNavigation();
+}
+
+function handleNavigation() {
+    const path = window.location.pathname;
+
+    // tryb główny
+    if (path === "/judoking/" || path === "/judoking/index.html") {
+        document.getElementById("events-container").style.display = "block";
+        document.getElementById("head-to-head-section").style.display = "none";
+        return;
+    }
+
+    // tryb H2H
+    if (path.startsWith("/judoking/opponent/")) {
+        const opponent = decodeURIComponent(path.split("/").pop());
+        showHeadToHead(opponent);
+        return;
+    }
+}
         let sortOrder = 'asc';
         let currentEventFilter = null;
 
@@ -1396,9 +1419,9 @@
             const opponentElements = document.querySelectorAll('.fight-opponent');
             opponentElements.forEach(element => {
                 element.addEventListener('click', function() {
-                    const opponentName = this.getAttribute('data-opponent');
-                    showHeadToHead(opponentName);
-                });
+    const opponentName = this.getAttribute('data-opponent');
+    navigate('/judoking/opponent/' + encodeURIComponent(opponentName));
+});
             });
         }
 
@@ -1568,4 +1591,5 @@
         });
     </script>
 </body>
+
 </html>
