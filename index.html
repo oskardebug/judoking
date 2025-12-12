@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walki Pawła Nastuli – Analiza</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 30px;
+            position: relative;
+            border-top: 5px solid #D4213D;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-weight: 600;
+            color: white;
+        }
+        .biography {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid #D4213D;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        select, input {
+            padding: 10px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+        }
+        select:focus, input:focus {
+            border-color: #D4213D;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 33, 61, 0.1);
+        }
+        .sort-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+        }
+        .sort-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .sort-btn {
+            padding: 8px 15px;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+            font-weight: 500;
+        }
+        .sort-btn:hover {
+            background-color: #f8f8f8;
+        }
+        .sort-btn.active {
+            background-color: #D4213D;
+            color: white;
+            border-color: #D4213D;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid #D4213D;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .stat-card.wins {
+            border-top-color: #2ecc71;
+        }
+        .stat-card.losses {
+            border-top-color: #e74c3c;
+        }
+        .stat-card.rate {
+            border-top-color: #9b59b6;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        .progress-bar {
+            height: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #D4213D;
+            border-radius: 4px;
+        }
+        .events-container {
+            margin-top: 25px;
+        }
+        .event {
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s;
+        }
+        .event:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .event-header {
+            background: linear-gradient(135deg, #D4213D 0%, #b01a35 100%);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .event-title {
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .event-medal {
+            font-size: 20px;
+        }
+        .event-details {
+            font-size: 14px;
+            opacity: 0.9;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .event-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+        }
+        .event-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .fights-list {
+            display: none;
+            padding: 0;
+        }
+        .fights-list.show {
+            display: block;
+        }
+        .fight {
+            display: flex;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        .fight:hover {
+            background-color: #f8f9fa;
+        }
+        .fight:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .fight:nth-child(even):hover {
+            background-color: #f1f1f1;
+        }
+        .fight:last-child {
+            border-bottom: none;
+        }
+        .fight-result {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+        .win {
+            background-color: #2ecc71;
+        }
+        .loss {
+            background-color: #e74c3c;
+        }
+        .unknown {
+            background-color: #95a5a6;
+        }
+        .fight-details {
+            flex-grow: 1;
+        }
+        .fight-opponent {
+            font-weight: bold;
+            cursor: pointer;
+            color: #D4213D;
+            text-decoration: underline;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .fight-opponent:hover {
+            color: #b01a35;
+        }
+        .event-link {
+            font-weight: bold;
+            cursor: pointer;
+            color: #D4213D;
+            text-decoration: underline;
+            display: inline-block;
+        }
+        .event-link:hover {
+            color: #b01a35;
+        }
+        .fight-info {
+            font-size: 14px;
+            color: #7f8c8d;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 3px;
+        }
+        .fight-phase {
+            background-color: #ecf0f1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        .head-to-head-section {
+            margin-top: 25px;
+            display: none;
+        }
+        .head-to-head-header {
+            background: linear-gradient(135deg, #D4213D 0%, #b01a35 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .head-to-head-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .back-button {
+            background-color: white;
+            color: #D4213D;
+            border: 1px solid #D4213D;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+        .back-button:hover {
+            background-color: #D4213D;
+            color: white;
+        }
+        .head-to-head-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .head-to-head-fights {
+            border: 1px solid #e0e0e0;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+        }
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #D4213D 0%, #b01a35 100%);
+            color: white;
+            border-radius: 10px;
+        }
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #D4213D;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -13px;
+            background-color: white;
+            border: 4px solid #D4213D;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #D4213D;
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 4px solid #D4213D;
+        }
+        .timeline-year {
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .rankings-stats {
+            margin-top: 30px;
+        }
+        .ranking-category {
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .ranking-header {
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        .ranking-header:hover {
+            background-color: #e9ecef;
+        }
+        .ranking-title {
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ranking-medals {
+            display: flex;
+            gap: 15px;
+        }
+        .medal-count {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .ranking-details {
+            display: none;
+            padding: 0;
+        }
+        .ranking-details.show {
+            display: block;
+        }
+        .ranking-event {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ranking-event:last-child {
+            border-bottom: none;
+        }
+        .event-name {
+            font-weight: 500;
+        }
+        .event-medal-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        .gold { background-color: #ffd700; }
+        .silver { background-color: #c0c0c0; }
+        .bronze { background-color: #cd7f32; }
+        @media (max-width: 768px) {
+            .filters { grid-template-columns: 1fr; }
+            .event-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .event-details { flex-direction: column; gap: 5px; }
+            .head-to-head-header { flex-direction: column; gap: 15px; }
+            .fight-info { flex-direction: column; gap: 5px; }
+            .sort-controls { flex-direction: column; gap: 15px; }
+            .header-controls { flex-direction: column; gap: 15px; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-item::after { left: 18px; }
+            .timeline-item:nth-child(even)::after { left: 18px; }
+            .timeline-content { border-left: 4px solid #D4213D; border-right: none; }
+            .timeline-item:nth-child(even) .timeline-content { border-left: 4px solid #D4213D; border-right: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-controls">
+            <div class="header-title">
+                <i class="fas fa-trophy"></i>
+                <h1>Walki Pawła Nastuli – Analiza</h1>
+            </div>
+        </div>
+
+        <!-- Biogram -->
+        <div class="biography">
+            <p><strong>Paweł Nastula</strong> to najbardziej utytułowany polski judoka i jeden z najwybitniejszych zawodników w historii tej dyscypliny. Mistrz olimpijski, dwukrotny mistrz świata i trzykrotny mistrz Europy. W sumie zdobył <strong>95 medali</strong> na zawodach rangi ogólnopolskiej i międzynarodowej. Przedstawiamy <strong>najdokładniejszą bazę jego walk</strong> – z przebiegiem turniejów, wynikami poszczególnych pojedynków i danymi o przeciwnikach.</p>
+        </div>
+
+        <!-- Filtry -->
+        <div class="filters" id="filters-section">
+            <div class="filter-group">
+                <label for="tournament-type"><i class="fas fa-flag"></i> Typ zawodów</label>
+                <select id="tournament-type">
+                    <option value="all">Wszystkie</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="weight-category"><i class="fas fa-weight-hanging"></i> Kategoria wagowa</label>
+                <select id="weight-category">
+                    <option value="all">Wszystkie</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="year"><i class="fas fa-calendar-alt"></i> Rok</label>
+                <select id="year">
+                    <option value="all">Wszystkie</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="country"><i class="fas fa-globe"></i> Kraj przeciwnika</label>
+                <select id="country">
+                    <option value="all">Wszystkie</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="result"><i class="fas fa-star"></i> Wynik</label>
+                <select id="result">
+                    <option value="all">Wszystkie</option>
+                    <option value="W">Wygrane</option>
+                    <option value="L">Przegrane</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="search"><i class="fas fa-search"></i> Wyszukaj</label>
+                <input type="text" id="search" placeholder="Zawody, przeciwnik, miasto...">
+            </div>
+        </div>
+
+        <!-- Sortowanie -->
+        <div class="sort-controls" id="sort-section">
+            <h3><i class="fas fa-sort"></i> Sortowanie zawodów</h3>
+            <div class="sort-buttons">
+                <button class="sort-btn active" id="sort-oldest">
+                    <i class="fas fa-arrow-up"></i> Od najstarszych
+                </button>
+                <button class="sort-btn" id="sort-newest">
+                    <i class="fas fa-arrow-down"></i> Od najnowszych
+                </button>
+            </div>
+        </div>
+
+        <!-- Statystyki główne -->
+        <div class="stats" id="stats-section"></div>
+
+        <!-- Lista walk -->
+        <div class="events-container" id="events-container">
+            <div class="loading" id="loading-message">
+                <p><i class="fas fa-spinner fa-spin"></i> Ładowanie danych walk Pawła Nastuli...</p>
+            </div>
+        </div>
+
+        <!-- Head-to-Head -->
+        <div class="head-to-head-section" id="head-to-head-section">
+            <div class="head-to-head-header">
+                <div class="head-to-head-title" id="head-to-head-title">
+                    <i class="fas fa-user-friends"></i> Head to Head: vs. <span id="opponent-name"></span>
+                </div>
+                <button class="back-button" id="back-button">
+                    <i class="fas fa-arrow-left"></i> Powrót do wszystkich walk
+                </button>
+            </div>
+            <div class="head-to-head-stats" id="head-to-head-stats"></div>
+            <div class="head-to-head-fights" id="head-to-head-fights"></div>
+        </div>
+
+        <!-- Statystyki według rang -->
+        <div class="rankings-stats" id="rankings-stats-section">
+            <h3><i class="fas fa-medal"></i> Statystyki według rang zawodów</h3>
+            <div id="rankings-container"></div>
+        </div>
+
+        <!-- Statystyki roczne -->
+        <div class="yearly-stats" id="yearly-stats-section">
+            <h3><i class="fas fa-chart-bar"></i> Statystyki roczne</h3>
+            <div class="timeline" id="yearly-timeline"></div>
+        </div>
+    </div>
+
+    <script>
+        // Mapa flag emoji (pełna dla wszystkich krajów z bazy)
+        const countryFlags = {
+            'POL': '🇵🇱', 'FRA': '🇫🇷', 'GER': '🇩🇪', 'ESP': '🇪🇸', 'ITA': '🇮🇹', 'GBR': '🇬🇧',
+            'NED': '🇳🇱', 'BEL': '🇧🇪', 'RUS': '🇷🇺', 'UKR': '🇺🇦', 'JPN': '🇯🇵', 'KOR': '🇰🇷',
+            'CHN': '🇨🇳', 'USA': '🇺🇸', 'CAN': '🇨🇦', 'BRA': '🇧🇷', 'AUS': '🇦🇺', 'SWE': '🇸🇪',
+            'FIN': '🇫🇮', 'NOR': '🇳🇴', 'DEN': '🇩🇰', 'ROU': '🇷🇴', 'HUN': '🇭🇺', 'CZE': '🇨🇿',
+            'AUT': '🇦🇹', 'SUI': '🇨🇭', 'SVK': '🇸🇰', 'SVN': '🇸🇮', 'CRO': '🇭🇷', 'SRB': '🇷🇸',
+            'BIH': '🇧🇦', 'BUL': '🇧🇬', 'GRE': '🇬🇷', 'TUR': '🇹🇷', 'ISR': '🇮🇱', 'EGY': '🇪🇬',
+            'MAR': '🇲🇦', 'ALG': '🇩🇿', 'NGR': '🇳🇬', 'ZAF': '🇿🇦', 'GEO': '🇬🇪', 'ARM': '🇦🇲',
+            'AZE': '🇦🇿', 'KAZ': '🇰🇿', 'UZB': '🇺🇿', 'TPE': '🇹🇼', 'MGL': '🇲🇳', 'EST': '🇪🇪',
+            'LAT': '🇱🇻', 'LTU': '🇱🇹', 'BLR': '🇧🇾', 'MDA': '🇲🇩', 'CUB': '🇨🇺', 'COL': '🇨🇴',
+            'ARG': '🇦🇷', 'CHI': '🇨🇱', 'MEX': '🇲🇽', 'POR': '🇵🇹', 'IRL': '🇮🇪', 'ISL': '🇮🇸',
+            'SCO': '🏴󠁧󠁢󠁳󠁣󠁴󠁿'
+        };
+
+        let fightsData = [];
+        let sortOrder = 'asc';
+        let currentEventFilter = null;
+
+        // Dane walk – pełne 324 rekordy
+        const excelData = [
+            {"Data":"1985-05-13","Zawody":"Mistrzostwa Polski Juniorów Młodszych","Ranga_zawodów":"Mistrzostwa Polski Juniorów Młodszych","Miasto":"Wrocław","Kategoria":"-62","Miejsce":"7","Przeciwnik":"Tuszyński Ryszard","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"1985","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"1","Faza_sort":"20"},
+            {"Data":"1985-05-13","Zawody":"Mistrzostwa Polski Juniorów Młodszych","Ranga_zawodów":"Mistrzostwa Polski Juniorów Młodszych","Miasto":"Wrocław","Kategoria":"-62","Miejsce":"7","Przeciwnik":"Koczy Bogdan","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 9-12 miejsce","Wynik_Walki":"W","Rok":"1985","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"1","Faza_sort":"25"},
+            {"Data":"1985-05-13","Zawody":"Mistrzostwa Polski Juniorów Młodszych","Ranga_zawodów":"Mistrzostwa Polski Juniorów Młodszych","Miasto":"Wrocław","Kategoria":"-62","Miejsce":"7","Przeciwnik":"Wincencik Bogdan","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"L","Rok":"1985","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"1","Faza_sort":"35"},
+            {"Data":"1986-03-23","Zawody":"OTK Juniorów Młodszych","Ranga_zawodów":"OTK Juniorów Młodszych","Miasto":"Łódź","Kategoria":"-75","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1986","Miesiąc":"3","Wygrana":"","Event_ID":"2","Faza_sort":""},
+            {"Data":"1986-05-14","Zawody":"Ogólnopolska Spartakiada Młodzieży","Ranga_zawodów":"Ogólnopolska Spartakiada Młodzieży","Miasto":"Opole","Kategoria":"-75","Miejsce":"1","Przeciwnik":"Pałka Marcin","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1986","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"3","Faza_sort":"60"},
+            {"Data":"1986-08-12","Zawody":"Międzynarodowy Turniej Juniorów","Ranga_zawodów":"Międzynarodowy Turniej Juniorów","Miasto":"","Kategoria":"-86","Miejsce":"2","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1986","Miesiąc":"8","Wygrana":"","Event_ID":"120","Faza_sort":""},
+            {"Data":"1986-10-06","Zawody":"OTK Juniorów Młodszych","Ranga_zawodów":"OTK Juniorów Młodszych","Miasto":"Kielce","Kategoria":"-75","Miejsce":"1","Przeciwnik":"Kucharski Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1986","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"4","Faza_sort":"60"},
+            {"Data":"1987-03-08","Zawody":"OTK Juniorów Młodszych","Ranga_zawodów":"OTK Juniorów Młodszych","Miasto":"Toruń","Kategoria":"-83","Miejsce":"1","Przeciwnik":"Borcuch Robert","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1987","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"5","Faza_sort":"60"},
+            {"Data":"1987-03-19","Zawody":"Ogólnopolska Spartakiada Młodzieży","Ranga_zawodów":"Ogólnopolska Spartakiada Młodzieży","Miasto":"Kraków","Kategoria":"-83","Miejsce":"1","Przeciwnik":"Chomke Andrzej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1987","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"6","Faza_sort":"60"},
+            {"Data":"1987-05-14","Zawody":"Mistrzostwa Polski Juniorów Młodszych","Ranga_zawodów":"Mistrzostwa Polski Juniorów Młodszych","Miasto":"Sztutowo","Kategoria":"-83","Miejsce":"1","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1987","Miesiąc":"5","Wygrana":"","Event_ID":"7","Faza_sort":""},
+            {"Data":"1987-08-26","Zawody":"Międzynarodowy Turniej Juniorów","Ranga_zawodów":"Międzynarodowy Turniej Juniorów","Miasto":"Płowdiw","Kategoria":"-86","Miejsce":"2","Przeciwnik":"Nikiforow","Kraj_PrZeciwnika":"BUL","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"1987","Miesiąc":"8","Wygrana":"FALSE","Event_ID":"8","Faza_sort":"60"},
+            {"Data":"1987-09-06","Zawody":"Międzynarodowy Turniej Juniorów","Ranga_zawodów":"Międzynarodowy Turniej Juniorów","Miasto":"","Kategoria":"-86","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1987","Miesiąc":"9","Wygrana":"","Event_ID":"9","Faza_sort":""},
+            {"Data":"1987-09-20","Zawody":"OTK Juniorów Młodszych","Ranga_zawodów":"OTK Juniorów Młodszych","Miasto":"Łódź","Kategoria":"-83","Miejsce":"1","Przeciwnik":"Wojtkuński Piotr","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1987","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"10","Faza_sort":"60"},
+            {"Data":"1988-01-01","Zawody":"Międzynarodowy Turniej Juniorów","Ranga_zawodów":"Międzynarodowy Turniej Juniorów","Miasto":"Phenian","Kategoria":"-95","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1988","Miesiąc":"1","Wygrana":"","Event_ID":"11","Faza_sort":""},
+            {"Data":"1988-05-07","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Olsztyn","Kategoria":"-86","Miejsce":"2","Przeciwnik":"Wiśniowski Sebastian","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1988","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"12","Faza_sort":"10"},
+            {"Data":"1988-05-07","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Olsztyn","Kategoria":"-86","Miejsce":"2","Przeciwnik":"Tarasiewicz Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1988","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"12","Faza_sort":"20"},
+            {"Data":"1988-05-07","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Olsztyn","Kategoria":"-86","Miejsce":"2","Przeciwnik":"Zakrzewski Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1988","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"12","Faza_sort":"40"},
+            {"Data":"1988-05-07","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Olsztyn","Kategoria":"-86","Miejsce":"2","Przeciwnik":"Janiszewski Krzysztof","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1988","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"12","Faza_sort":"50"},
+            {"Data":"1988-05-07","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Olsztyn","Kategoria":"-86","Miejsce":"2","Przeciwnik":"Chmielewski Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"1988","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"12","Faza_sort":"60"},
+            {"Data":"1988-09-25","Zawody":"OTK Juniorów","Ranga_zawodów":"OTK Juniorów","Miasto":"Wrocław","Kategoria":"-86","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1988","Miesiąc":"9","Wygrana":"","Event_ID":"13","Faza_sort":""},
+            {"Data":"1989-01-01","Zawody":"Międzynarodowy Turniej Juniorów","Ranga_zawodów":"Międzynarodowy Turniej Juniorów","Miasto":"Bishofshofen","Kategoria":"-86","Miejsce":"1","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1989","Miesiąc":"1","Wygrana":"","Event_ID":"14","Faza_sort":""},
+            {"Data":"1989-01-01","Zawody":"Międzynarodowy Turniej Juniorów","Ranga_zawodów":"Międzynarodowy Turniej Juniorów","Miasto":"Olsztyn","Kategoria":"-86","Miejsce":"1","Przeciwnik":"Klotz Maciej","Kraj_PrZeciwnika":"","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1989","Miesiąc":"1","Wygrana":"TRUE","Event_ID":"15","Faza_sort":"60"},
+            {"Data":"1989-03-19","Zawody":"OTK Juniorów","Ranga_zawodów":"OTK Juniorów","Miasto":"Gdańsk","Kategoria":"-86","Miejsce":"1","Przeciwnik":"Lech Grzegorz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1989","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"16","Faza_sort":"60"},
+            {"Data":"1989-04-16","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Opole","Kategoria":"Open","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1989","Miesiąc":"4","Wygrana":"","Event_ID":"17","Faza_sort":""},
+            {"Data":"1989-05-06","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Gdańsk","Kategoria":"-86","Miejsce":"1","Przeciwnik":"Łęgowiak Mirosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1989","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"18","Faza_sort":"10"},
+            {"Data":"1989-05-06","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Gdańsk","Kategoria":"-86","Miejsce":"1","Przeciwnik":"Jastrzębski Wojciech","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1989","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"18","Faza_sort":"20"},
+            {"Data":"1989-05-06","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Gdańsk","Kategoria":"-86","Miejsce":"1","Przeciwnik":"Rutecki Błażej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1989","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"18","Faza_sort":"40"},
+            {"Data":"1989-05-06","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Gdańsk","Kategoria":"-86","Miejsce":"1","Przeciwnik":"Wojtkuński Piotr","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1989","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"18","Faza_sort":"50"},
+            {"Data":"1989-05-06","Zawody":"Mistrzostwa Polski Juniorów","Ranga_zawodów":"Mistrzostwa Polski Juniorów","Miasto":"Gdańsk","Kategoria":"-86","Miejsce":"1","Przeciwnik":"Woźniak Gerard","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1989","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"18","Faza_sort":"60"},
+            {"Data":"1989-10-12","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Belgrad","Kategoria":"-86","Miejsce":"","Przeciwnik":"Giorgio Vismara","Kraj_PrZeciwnika":"ITA","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"1989","Miesiąc":"10","Wygrana":"FALSE","Event_ID":"19","Faza_sort":"10"},
+            {"Data":"1989-11-23","Zawody":"Mistrzostwa Europy Juniorów","Ranga_zawodów":"Mistrzostwa Europy Juniorów","Miasto":"Ateny","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Daniele De Valeri","Kraj_PrZeciwnika":"ITA","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1989","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"20","Faza_sort":"20"},
+            {"Data":"1989-11-23","Zawody":"Mistrzostwa Europy Juniorów","Ranga_zawodów":"Mistrzostwa Europy Juniorów","Miasto":"Ateny","Kategoria":"-86","Miejsce":"3","Przeciwnik":"León Villar","Kraj_PrZeciwnika":"ESP","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"L","Rok":"1989","Miesiąc":"11","Wygrana":"FALSE","Event_ID":"20","Faza_sort":"40"},
+            {"Data":"1989-11-23","Zawody":"Mistrzostwa Europy Juniorów","Ranga_zawodów":"Mistrzostwa Europy Juniorów","Miasto":"Ateny","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Andreas Brunner","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"W","Rok":"1989","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"20","Faza_sort":"35"},
+            {"Data":"1989-11-23","Zawody":"Mistrzostwa Europy Juniorów","Ranga_zawodów":"Mistrzostwa Europy Juniorów","Miasto":"Ateny","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Lubomir Stromko","Kraj_PrZeciwnika":"SVK","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"W","Rok":"1989","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"20","Faza_sort":"45"},
+            {"Data":"1989-11-23","Zawody":"Mistrzostwa Europy Juniorów","Ranga_zawodów":"Mistrzostwa Europy Juniorów","Miasto":"Ateny","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Alexander Lidgren","Kraj_PrZeciwnika":"SWE","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"W","Rok":"1989","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"20","Faza_sort":"55"},
+            {"Data":"1990-03-30","Zawody":"Mistrzostwa Świata Juniorów","Ranga_zawodów":"Mistrzostwa Świata Juniorów","Miasto":"Dijon","Kategoria":"-86","Miejsce":"","Przeciwnik":"Ben Sonnemans","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"1990","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"21","Faza_sort":"10"},
+            {"Data":"1990-03-30","Zawody":"Mistrzostwa Świata Juniorów","Ranga_zawodów":"Mistrzostwa Świata Juniorów","Miasto":"Dijon","Kategoria":"-86","Miejsce":"","Przeciwnik":"Pin Hsin Chen","Kraj_PrZeciwnika":"TPE","Faza_Turnieju":"O 13-16 miejsce","Wynik_Walki":"W","Rok":"1990","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"21","Faza_sort":"15"},
+            {"Data":"1990-03-30","Zawody":"Mistrzostwa Świata Juniorów","Ranga_zawodów":"Mistrzostwa Świata Juniorów","Miasto":"Dijon","Kategoria":"-86","Miejsce":"","Przeciwnik":"Nicolas Gill","Kraj_PrZeciwnika":"CAN","Faza_Turnieju":"O 9-12miejsce","Wynik_Walki":"L","Rok":"1990","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"21","Faza_sort":""},
+            {"Data":"1990-05-26","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Legień Waldemar","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"1990","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"22","Faza_sort":"20"},
+            {"Data":"1990-05-26","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Kluczka Krzysztof","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 9-12 miejsce","Wynik_Walki":"W","Rok":"1990","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"22","Faza_sort":"25"},
+            {"Data":"1990-05-26","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Konieczny Andrzej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"W","Rok":"1990","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"22","Faza_sort":"35"},
+            {"Data":"1990-05-26","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Klotz Maciej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"W","Rok":"1990","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"22","Faza_sort":"45"},
+            {"Data":"1990-05-26","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-86","Miejsce":"3","Przeciwnik":"Grzywacz Andrzej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"W","Rok":"1990","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"22","Faza_sort":"55"},
+            {"Data":"1990-11-15","Zawody":"Mistrzostwa Europy Juniorów","Ranga_zawodów":"Mistrzostwa Europy Juniorów","Miasto":"Ankara","Kategoria":"-86","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1990","Miesiąc":"11","Wygrana":"","Event_ID":"23","Faza_sort":""},
+            {"Data":"1991-03-03","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Budapeszt","Kategoria":"-86","Miejsce":"","Przeciwnik":"Nicolas Gill","Kraj_PrZeciwnika":"CAN","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"1991","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"24","Faza_sort":"20"},
+            {"Data":"1991-03-16","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kender Wincenty","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"25","Faza_sort":"60"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Dąbrowski Mariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"26","Faza_sort":"10"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Winnicki Mariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"26","Faza_sort":"20"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Czerw Krzysztof","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"26","Faza_sort":"40"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Latała Mariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"26","Faza_sort":"50"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kender Wincenty","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"26","Faza_sort":"60"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"2","Przeciwnik":"Malowaniec Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"121","Faza_sort":"10"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"2","Przeciwnik":"Poznański Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"121","Faza_sort":"20"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"2","Przeciwnik":"Konieczny Andrzej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"III runda","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"121","Faza_sort":"30"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"2","Przeciwnik":"Król Andrzej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"121","Faza_sort":"40"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"2","Przeciwnik":"Legień Waldemar","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"121","Faza_sort":"50"},
+            {"Data":"1991-04-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"2","Przeciwnik":"Kubacki Rafał","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"1991","Miesiąc":"4","Wygrana":"FALSE","Event_ID":"121","Faza_sort":"60"},
+            {"Data":"1991-05-19","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Praga","Kategoria":"-95","Miejsce":"7","Przeciwnik":"Radu Ivan","Kraj_PrZeciwnika":"ROU","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1991","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"27","Faza_sort":"20"},
+            {"Data":"1991-05-19","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Praga","Kategoria":"-95","Miejsce":"7","Przeciwnik":"Givi Gaurgashvili","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"L","Rok":"1991","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"27","Faza_sort":"40"},
+            {"Data":"1991-05-19","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Praga","Kategoria":"-95","Miejsce":"7","Przeciwnik":"Martin Lieb","Kraj_PrZeciwnika":"AUT","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"L","Rok":"1991","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"27","Faza_sort":"45"},
+            {"Data":"1991-05-26","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"28","Faza_sort":"60"},
+            {"Data":"1991-07-25","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"2","Przeciwnik":"Ignacio Alcíbar","Kraj_PrZeciwnika":"ESP","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1991","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"29","Faza_sort":"10"},
+            {"Data":"1991-07-25","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"2","Przeciwnik":"Michiaki Kamochi","Kraj_PrZeciwnika":"JPN","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1991","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"29","Faza_sort":"20"},
+            {"Data":"1991-07-25","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"2","Przeciwnik":"Andreas Isler","Kraj_PrZeciwnika":"SUI","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"29","Faza_sort":"40"},
+            {"Data":"1991-07-25","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"2","Przeciwnik":"Jirí Sosna","Kraj_PrZeciwnika":"CZE","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"29","Faza_sort":"50"},
+            {"Data":"1991-07-25","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"2","Przeciwnik":"Stéphane Traineau","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"1991","Miesiąc":"7","Wygrana":"FALSE","Event_ID":"29","Faza_sort":"60"},
+            {"Data":"1991-09-15","Zawody":"Turniej Sungkop","Ranga_zawodów":"Turniej międzynarodowy","Miasto":"Seul","Kategoria":"-95","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1991","Miesiąc":"9","Wygrana":"","Event_ID":"30","Faza_sort":""},
+            {"Data":"1991-09-21","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Bytom","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kender Wincenty","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"31","Faza_sort":"60"},
+            {"Data":"1991-11-03","Zawody":"Mistrzostwa Polski Młodzieży","Ranga_zawodów":"Mistrzostwa Polski Młodzieży","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Patuszczyk Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"32","Faza_sort":"40"},
+            {"Data":"1991-11-03","Zawody":"Mistrzostwa Polski Młodzieży","Ranga_zawodów":"Mistrzostwa Polski Młodzieży","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Zakrzewski Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"32","Faza_sort":"50"},
+            {"Data":"1991-11-03","Zawody":"Mistrzostwa Polski Młodzieży","Ranga_zawodów":"Mistrzostwa Polski Młodzieży","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Domaradzki Maciej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"32","Faza_sort":"60"},
+            {"Data":"1991-11-23","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Kraków","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kender Wincenty","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1991","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"33","Faza_sort":"60"},
+            {"Data":"1992-03-21","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Theo Meijer","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"34","Faza_sort":"60"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kijewski Dariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"35","Faza_sort":"10"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Osiejuk Piotr","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"35","Faza_sort":"20"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"35","Faza_sort":"40"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kolanowski Jerzy","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"35","Faza_sort":"50"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Smaruj Mirosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"35","Faza_sort":"60"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Beutler Jacek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"36","Faza_sort":"20"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"III runda","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"36","Faza_sort":"30"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Frankiewicz Mariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"36","Faza_sort":"40"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Kaczkan Wojciech","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"36","Faza_sort":"50"},
+            {"Data":"1992-04-12","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Legień Waldemar","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"36","Faza_sort":"60"},
+            {"Data":"1992-07-27","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Sang-Sik Yoon","Kraj_PrZeciwnika":"KOR","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1992","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"37","Faza_sort":"10"},
+            {"Data":"1992-07-27","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Robert Van De Walle","Kraj_PrZeciwnika":"BEL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1992","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"37","Faza_sort":"20"},
+            {"Data":"1992-07-27","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Odvogin Baljinnyam","Kraj_PrZeciwnika":"MGL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"37","Faza_sort":"40"},
+            {"Data":"1992-07-27","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Raymond Stevens","Kraj_PrZeciwnika":"GBR","Faza_Turnieju":"półfinał","Wynik_Walki":"L","Rok":"1992","Miesiąc":"7","Wygrana":"FALSE","Event_ID":"37","Faza_sort":"50"},
+            {"Data":"1992-07-27","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Barcelona","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Dmitry Sergeev","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"L","Rok":"1992","Miesiąc":"7","Wygrana":"FALSE","Event_ID":"37","Faza_sort":"55"},
+            {"Data":"1992-09-27","Zawody":"Swedish Open","Ranga_zawodów":"Turniej międzynarodowy","Miasto":"Malmoe","Kategoria":"-95","Miejsce":"1","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1992","Miesiąc":"9","Wygrana":"","Event_ID":"38","Faza_sort":""},
+            {"Data":"1992-10-03","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1992","Miesiąc":"10","Wygrana":"","Event_ID":"39","Faza_sort":""},
+            {"Data":"1992-10-31","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"40","Faza_sort":"60"},
+            {"Data":"1992-11-21","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Kraków","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Smoter Józef","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"41","Faza_sort":"60"},
+            {"Data":"1992-11-29","Zawody":"Puchar Jigoro Kano","Ranga_zawodów":"Turniej międzynarodowy","Miasto":"Tokio","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Michiaki Kamochi","Kraj_PrZeciwnika":"JPN","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1992","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"42","Faza_sort":"60"},
+            {"Data":"1993-02-14","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Christophe Julve","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1993","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"43","Faza_sort":"10"},
+            {"Data":"1993-02-14","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Semir Pepic","Kraj_PrZeciwnika":"AUS","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1993","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"43","Faza_sort":"20"},
+            {"Data":"1993-02-14","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Jean-Paul Levrel","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1993","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"43","Faza_sort":"40"},
+            {"Data":"1993-02-14","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Stéphane Traineau","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"półfinał","Wynik_Walki":"L","Rok":"1993","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"43","Faza_sort":"50"},
+            {"Data":"1993-02-14","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"5","Przeciwnik":"Fabrice Guenet","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"L","Rok":"1993","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"43","Faza_sort":"55"},
+            {"Data":"1993-05-22","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Józef Smoter","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1993","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"44","Faza_sort":"60"},
+            {"Data":"1993-06-20","Zawody":"ASKO World Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Leonding","Kategoria":"-95","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1993","Miesiąc":"6","Wygrana":"","Event_ID":"45","Faza_sort":""},
+            {"Data":"1993-09-04","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Bytom","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1993","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"46","Faza_sort":"60"},
+            {"Data":"1993-09-30","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Hamilton","Kategoria":"-95","Miejsce":"","Przeciwnik":"Thomas Etlinger","Kraj_PrZeciwnika":"AUT","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1993","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"47","Faza_sort":"10"},
+            {"Data":"1993-09-30","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Hamilton","Kategoria":"-95","Miejsce":"","Przeciwnik":"Dmitry Sergeev","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"1993","Miesiąc":"9","Wygrana":"FALSE","Event_ID":"47","Faza_sort":"20"},
+            {"Data":"1993-09-30","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Hamilton","Kategoria":"-95","Miejsce":"","Przeciwnik":"Dmitry Soloviev","Kraj_PrZeciwnika":"UZB","Faza_Turnieju":"O 13-16 miejsca","Wynik_Walki":"L","Rok":"1993","Miesiąc":"9","Wygrana":"FALSE","Event_ID":"47","Faza_sort":""},
+            {"Data":"1993-12-05","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Kraków","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kender Wincenty","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1993","Miesiąc":"12","Wygrana":"TRUE","Event_ID":"48","Faza_sort":"60"},
+            {"Data":"1993-12-21","Zawody":"Turniej Sungkop","Ranga_zawodów":"Turniej międzynarodowy","Miasto":"Seul","Kategoria":"-95","Miejsce":"3","Przeciwnik":"","Kraj_PrZeciwnika":"","Faza_Turnieju":"","Wynik_Walki":"","Rok":"1993","Miesiąc":"12","Wygrana":"","Event_ID":"49","Faza_sort":""},
+            {"Data":"1994-02-13","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"2","Przeciwnik":"Eric Fauroux","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"1994","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"50","Faza_sort":"60"},
+            {"Data":"1994-03-20","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Patrice Rognon","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"51","Faza_sort":"60"},
+            {"Data":"1994-04-10","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"52","Faza_sort":"60"},
+            {"Data":"1994-05-19","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Luigi Guido","Kraj_PrZeciwnika":"ITA","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1994","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"53","Faza_sort":"10"},
+            {"Data":"1994-05-19","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Azer Askerov","Kraj_PrZeciwnika":"AZE","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1994","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"53","Faza_sort":"20"},
+            {"Data":"1994-05-19","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Leonid Svirid","Kraj_PrZeciwnika":"BLR","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"53","Faza_sort":"40"},
+            {"Data":"1994-05-19","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Ben Sonnemans","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"53","Faza_sort":"50"},
+            {"Data":"1994-05-19","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Raymond Stevens","Kraj_PrZeciwnika":"GBR","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"53","Faza_sort":"60"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Konieczny Andrzej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"54","Faza_sort":"10"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Baranowski Jacek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"54","Faza_sort":"20"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Komorek Grzegorz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"54","Faza_sort":"40"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Czerw Krzysztof","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"54","Faza_sort":"50"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Smoter Józef","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"54","Faza_sort":"60"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Tybuś Tomasz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"122","Faza_sort":"10"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Bodziacki Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"122","Faza_sort":"20"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Pituła Marek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"III runda","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"122","Faza_sort":"30"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Kubacki Rafał","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"L","Rok":"1994","Miesiąc":"6","Wygrana":"FALSE","Event_ID":"122","Faza_sort":"40"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Czarkowski Jacek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"122","Faza_sort":"35"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Augustyniak Jerzy","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"122","Faza_sort":"45"},
+            {"Data":"1994-06-14","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Wojdan Krzysztof","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"W","Rok":"1994","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"122","Faza_sort":"55"},
+            {"Data":"1994-09-03","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"55","Faza_sort":"60"},
+            {"Data":"1994-10-01","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Bytom","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1994","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"56","Faza_sort":"60"},
+            {"Data":"1994-10-23","Zawody":"Drużynowe Mistrzostwa Europy","Ranga_zawodów":"Drużynowe Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"3","Przeciwnik":"Luigi Guido","Kraj_PrZeciwnika":"ITA","Faza_Turnieju":"eliminacje","Wynik_Walki":"L","Rok":"1994","Miesiąc":"10","Wygrana":"FALSE","Event_ID":"57","Faza_sort":""},
+            {"Data":"1994-10-23","Zawody":"Drużynowe Mistrzostwa Europy","Ranga_zawodów":"Drużynowe Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"3","Przeciwnik":"Göksel Han Sener","Kraj_PrZeciwnika":"TUR","Faza_Turnieju":"eliminacje","Wynik_Walki":"W","Rok":"1994","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"57","Faza_sort":""},
+            {"Data":"1994-10-23","Zawody":"Drużynowe Mistrzostwa Europy","Ranga_zawodów":"Drużynowe Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"3","Przeciwnik":"Franck Terrijn","Kraj_PrZeciwnika":"BEL","Faza_Turnieju":"eliminacje","Wynik_Walki":"W","Rok":"1994","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"57","Faza_sort":""},
+            {"Data":"1994-10-23","Zawody":"Drużynowe Mistrzostwa Europy","Ranga_zawodów":"Drużynowe Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"3","Przeciwnik":"Gary Edwards","Kraj_PrZeciwnika":"SCO","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"W","Rok":"1994","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"57","Faza_sort":"55"},
+            {"Data":"1995-02-12","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Igor Gorbokon","Kraj_PrZeciwnika":"UKR","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1995","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"59","Faza_sort":"10"},
+            {"Data":"1995-02-12","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Keith Morgan","Kraj_PrZeciwnika":"CAN","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1995","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"59","Faza_sort":"20"},
+            {"Data":"1995-02-12","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Marc Meiling","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"59","Faza_sort":"40"},
+            {"Data":"1995-02-12","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Stéphane Traineau","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"59","Faza_sort":"50"},
+            {"Data":"1995-02-12","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Michiaki Kamochi","Kraj_PrZeciwnika":"JPN","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"59","Faza_sort":"60"},
+            {"Data":"1995-03-19","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kim-Joe Sik","Kraj_PrZeciwnika":"KOR","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"60","Faza_sort":"60"},
+            {"Data":"1995-05-11","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Birmingham","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Axel Lobenstein","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1995","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"61","Faza_sort":"20"},
+            {"Data":"1995-05-11","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Birmingham","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Pedro Soares","Kraj_PrZeciwnika":"POR","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"61","Faza_sort":"40"},
+            {"Data":"1995-05-11","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Birmingham","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Antal Kovács","Kraj_PrZeciwnika":"HUN","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"61","Faza_sort":"50"},
+            {"Data":"1995-05-11","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Birmingham","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Dmitry Sergeev","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"61","Faza_sort":"60"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1995","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"62","Faza_sort":"20"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Jaszewski Mariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"62","Faza_sort":"40"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Szmatloch Jacek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"62","Faza_sort":"50"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Zwarycz Maciej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"62","Faza_sort":"60"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Lubaś Tomasz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1995","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"123","Faza_sort":"20"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Bodziacki Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"III runda","Wynik_Walki":"W","Rok":"1995","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"123","Faza_sort":"30"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Augustyniak Jerzy","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"123","Faza_sort":"40"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Kubacki Rafał","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"L","Rok":"1995","Miesiąc":"6","Wygrana":"FALSE","Event_ID":"123","Faza_sort":"50"},
+            {"Data":"1995-06-03","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdańsk","Kategoria":"Open","Miejsce":"3","Przeciwnik":"Batkowski Rafał","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"W","Rok":"1995","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"123","Faza_sort":"55"},
+            {"Data":"1995-09-28","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Chiba","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Vernhard Thorleifsson","Kraj_PrZeciwnika":"ISL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1995","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"63","Faza_sort":"10"},
+            {"Data":"1995-09-28","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Chiba","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Shigeru Okaizumi","Kraj_PrZeciwnika":"JPN","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1995","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"63","Faza_sort":"20"},
+            {"Data":"1995-09-28","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Chiba","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Javier Conga","Kraj_PrZeciwnika":"ESP","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"63","Faza_sort":"40"},
+            {"Data":"1995-09-28","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Chiba","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Dmitry Soloviev","Kraj_PrZeciwnika":"UZB","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"63","Faza_sort":"50"},
+            {"Data":"1995-09-28","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Chiba","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Dmitry Sergeev","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1995","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"63","Faza_sort":"60"},
+            {"Data":"1996-02-11","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Bjarni Fridriksson","Kraj_PrZeciwnika":"ISL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"64","Faza_sort":"10"},
+            {"Data":"1996-02-11","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Keith Morgan","Kraj_PrZeciwnika":"CAN","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"64","Faza_sort":"20"},
+            {"Data":"1996-02-11","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Igor Gorbokon","Kraj_PrZeciwnika":"UKR","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"64","Faza_sort":"40"},
+            {"Data":"1996-02-11","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Ljubomir Zivic","Kraj_PrZeciwnika":"SRB","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"64","Faza_sort":"50"},
+            {"Data":"1996-02-11","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Pedro Soares","Kraj_PrZeciwnika":"POR","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"64","Faza_sort":"60"},
+            {"Data":"1996-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Carlos Jodrá","Kraj_PrZeciwnika":"ESP","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"65","Faza_sort":"10"},
+            {"Data":"1996-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Ljubomir Zivic","Kraj_PrZeciwnika":"SRB","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"65","Faza_sort":"20"},
+            {"Data":"1996-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Ruslan Mashurenko","Kraj_PrZeciwnika":"UKR","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"65","Faza_sort":"40"},
+            {"Data":"1996-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Vernhard Thorleifsson","Kraj_PrZeciwnika":"ISL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"65","Faza_sort":"50"},
+            {"Data":"1996-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Semir Pepic","Kraj_PrZeciwnika":"AUS","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"65","Faza_sort":"60"},
+            {"Data":"1996-05-16","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Timo Peltola","Kraj_PrZeciwnika":"FIN","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"66","Faza_sort":"10"},
+            {"Data":"1996-05-16","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Mevlud Lobzhanidze","Kraj_PrZeciwnika":"GEO","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"66","Faza_sort":"20"},
+            {"Data":"1996-05-16","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Radu Ivan","Kraj_PrZeciwnika":"ROU","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"66","Faza_sort":"40"},
+            {"Data":"1996-05-16","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Ghislain Lemaire","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"66","Faza_sort":"50"},
+            {"Data":"1996-05-16","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Haga","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Pedro Soares","Kraj_PrZeciwnika":"POR","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"66","Faza_sort":"60"},
+            {"Data":"1996-07-20","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Atlanta","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Antal Kovács","Kraj_PrZeciwnika":"HUN","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"67","Faza_sort":"10"},
+            {"Data":"1996-07-20","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Atlanta","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Luigi Guido","Kraj_PrZeciwnika":"ITA","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"67","Faza_sort":"20"},
+            {"Data":"1996-07-20","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Atlanta","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Pedro Soares","Kraj_PrZeciwnika":"POR","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"67","Faza_sort":"40"},
+            {"Data":"1996-07-20","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Atlanta","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Aurélio Miguel","Kraj_PrZeciwnika":"BRA","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"67","Faza_sort":"50"},
+            {"Data":"1996-07-20","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Atlanta","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Min-Soo Kim","Kraj_PrZeciwnika":"KOR","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"67","Faza_sort":"60"},
+            {"Data":"1996-10-13","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Jaszewski Mariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"68","Faza_sort":"10"},
+            {"Data":"1996-10-13","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Domaradzki Maciej","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1996","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"68","Faza_sort":"20"},
+            {"Data":"1996-10-13","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"68","Faza_sort":"40"},
+            {"Data":"1996-10-13","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Lubaś Tomasz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"68","Faza_sort":"50"},
+            {"Data":"1996-10-13","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Smoter Józef","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1996","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"68","Faza_sort":"60"},
+            {"Data":"1997-03-02","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Bytom","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Batkowski Rafał","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"69","Faza_sort":"60"},
+            {"Data":"1997-04-12","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Kejza Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"70","Faza_sort":"60"},
+            {"Data":"1997-06-01","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Szpiglewski Marek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1997","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"71","Faza_sort":"20"},
+            {"Data":"1997-06-01","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Tałach Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"71","Faza_sort":"40"},
+            {"Data":"1997-06-01","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Jaszewski Mariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"71","Faza_sort":"50"},
+            {"Data":"1997-06-01","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"71","Faza_sort":"60"},
+            {"Data":"1997-06-01","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"","Przeciwnik":"Krzyżanowski Dawid","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1997","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"124","Faza_sort":"20"},
+            {"Data":"1997-06-01","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"","Przeciwnik":"Matyjaszek Przemysław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"III runda","Wynik_Walki":"W","Rok":"1997","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"124","Faza_sort":"30"},
+            {"Data":"1997-06-01","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"","Przeciwnik":"Hetmańczyk Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"L","Rok":"1997","Miesiąc":"6","Wygrana":"FALSE","Event_ID":"124","Faza_sort":"40"},
+            {"Data":"1997-06-01","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bielsko-Biała","Kategoria":"Open","Miejsce":"","Przeciwnik":"Baran Patryk","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"L","Rok":"1997","Miesiąc":"6","Wygrana":"FALSE","Event_ID":"124","Faza_sort":"35"},
+            {"Data":"1997-09-06","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Gdańsk","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"72","Faza_sort":"60"},
+            {"Data":"1997-10-09","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Thomas Etlinger","Kraj_PrZeciwnika":"AUT","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1997","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"73","Faza_sort":"10"},
+            {"Data":"1997-10-09","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Gintaras Ambraska","Kraj_PrZeciwnika":"LTU","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1997","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"73","Faza_sort":"20"},
+            {"Data":"1997-10-09","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Radu Ivan","Kraj_PrZeciwnika":"ROU","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"73","Faza_sort":"40"},
+            {"Data":"1997-10-09","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Daniel Guerschner","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"73","Faza_sort":"50"},
+            {"Data":"1997-10-09","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Paryż","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Aurélio Miguel","Kraj_PrZeciwnika":"BRA","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1997","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"73","Faza_sort":"60"},
+            {"Data":"1998-03-01","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Bytom","Kategoria":"-95","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1998","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"74","Faza_sort":"60"},
+            {"Data":"1998-03-15","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Gabriel Munteanu","Kraj_PrZeciwnika":"ROU","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1998","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"75","Faza_sort":"10"},
+            {"Data":"1998-03-15","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Leonid Svirid","Kraj_PrZeciwnika":"BLR","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1998","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"75","Faza_sort":"20"},
+            {"Data":"1998-03-15","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"György Kosztolánczy","Kraj_PrZeciwnika":"HUN","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1998","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"75","Faza_sort":"40"},
+            {"Data":"1998-03-15","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Ben Sonnemans","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1998","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"75","Faza_sort":"50"},
+            {"Data":"1998-03-15","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Stéphane Traineau","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"1998","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"75","Faza_sort":"60"},
+            {"Data":"1998-05-14","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Oviedo","Kategoria":"-100","Miejsce":"","Przeciwnik":"Luigi Guido","Kraj_PrZeciwnika":"ITA","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"1998","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"76","Faza_sort":"20"},
+            {"Data":"1998-05-14","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Oviedo","Kategoria":"Open","Miejsce":"","Przeciwnik":"Imre Csösz","Kraj_PrZeciwnika":"HUN","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"1998","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"76","Faza_sort":"10"},
+            {"Data":"1998-05-30","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Chorzów","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Soja Piotr","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1998","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"77","Faza_sort":"20"},
+            {"Data":"1998-05-30","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Chorzów","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Misztal Eugeniusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1998","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"77","Faza_sort":"40"},
+            {"Data":"1998-05-30","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Chorzów","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1998","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"77","Faza_sort":"50"},
+            {"Data":"1998-05-30","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Chorzów","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1998","Miesiąc":"5","Wygrana":"TRUE","Event_ID":"77","Faza_sort":"60"},
+            {"Data":"1998-09-13","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Łowicz","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Zimoląg Grzegorz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1998","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"78","Faza_sort":"60"},
+            {"Data":"1998-11-29","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Gdańsk","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1998","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"79","Faza_sort":"60"},
+            {"Data":"1999-01-09","Zawody":"Puchar Jigoro Kano","Ranga_zawodów":"Turniej międzynarodowy","Miasto":"Tokio","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Tomokazu Inoue","Kraj_PrZeciwnika":"JPN","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"1999","Miesiąc":"1","Wygrana":"FALSE","Event_ID":"80","Faza_sort":"60"},
+            {"Data":"1999-03-21","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Gintaras Ambraska","Kraj_PrZeciwnika":"LTU","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1999","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"81","Faza_sort":"10"},
+            {"Data":"1999-03-21","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Ben Sonnemans","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1999","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"81","Faza_sort":"20"},
+            {"Data":"1999-03-21","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Koba Nadiradze","Kraj_PrZeciwnika":"UKR","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"81","Faza_sort":"40"},
+            {"Data":"1999-03-21","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Leonid Svirid","Kraj_PrZeciwnika":"BLR","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"81","Faza_sort":"50"},
+            {"Data":"1999-03-21","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Martin Padar","Kraj_PrZeciwnika":"EST","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"1999","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"81","Faza_sort":"60"},
+            {"Data":"1999-04-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Woźniak Marcin","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"1999","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"82","Faza_sort":"10"},
+            {"Data":"1999-04-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Łukasik Robert","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1999","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"82","Faza_sort":"20"},
+            {"Data":"1999-04-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Jaszewski Marek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"82","Faza_sort":"40"},
+            {"Data":"1999-04-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Misztal Eugeniusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"82","Faza_sort":"50"},
+            {"Data":"1999-04-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Szewczak Tomasz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"82","Faza_sort":"60"},
+            {"Data":"1999-06-06","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Łódź","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Zimoląg Grzegorz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"6","Wygrana":"TRUE","Event_ID":"83","Faza_sort":"60"},
+            {"Data":"1999-09-12","Zawody":"Liga Seniorów","Ranga_zawodów":"Liga Seniorów","Miasto":"Bielsko-Biała","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Szewczak Tomasz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"84","Faza_sort":"60"},
+            {"Data":"1999-10-07","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Birmingham","Kategoria":"-100","Miejsce":"","Przeciwnik":"Leonid Svirid","Kraj_PrZeciwnika":"BLR","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"1999","Miesiąc":"10","Wygrana":"FALSE","Event_ID":"85","Faza_sort":"20"},
+            {"Data":"1999-10-30","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Dudek Piotr","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"1999","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"86","Faza_sort":"20"},
+            {"Data":"1999-10-30","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Wolszczak Mirosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"III runda","Wynik_Walki":"W","Rok":"1999","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"86","Faza_sort":"30"},
+            {"Data":"1999-10-30","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Bodziacki Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"86","Faza_sort":"40"},
+            {"Data":"1999-10-30","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Filkor Peter","Kraj_PrZeciwnika":"SVK","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"86","Faza_sort":"50"},
+            {"Data":"1999-10-30","Zawody":"Mistrzostwa Polski Open","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Kraków","Kategoria":"Open","Miejsce":"1","Przeciwnik":"Pepic Semir","Kraj_PrZeciwnika":"AUS","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"86","Faza_sort":"60"},
+            {"Data":"1999-11-13","Zawody":"Akademickie Mistrzostwa Polski","Ranga_zawodów":"Akademickie Mistrzostwa Polski","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Szewczak Tomasz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"1999","Miesiąc":"11","Wygrana":"TRUE","Event_ID":"87","Faza_sort":"60"},
+            {"Data":"2000-02-13","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Patrick Nebhuth","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2000","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"88","Faza_sort":"10"},
+            {"Data":"2000-02-13","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Stéphane Traineau","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"2000","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"88","Faza_sort":"20"},
+            {"Data":"2000-02-13","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Sung-Ho Jang","Kraj_PrZeciwnika":"KOR","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"W","Rok":"2000","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"88","Faza_sort":"35"},
+            {"Data":"2000-02-13","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Joseph Guilherme","Kraj_PrZeciwnika":"BRA","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"W","Rok":"2000","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"88","Faza_sort":"45"},
+            {"Data":"2000-02-13","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Yosvani Kessel","Kraj_PrZeciwnika":"CUB","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"W","Rok":"2000","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"88","Faza_sort":"55"},
+            {"Data":"2000-02-27","Zawody":"World Masters","Ranga_zawodów":"Puchar Świata","Miasto":"Monachium","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Qitao Song","Kraj_PrZeciwnika":"CHN","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2000","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"89","Faza_sort":"20"},
+            {"Data":"2000-02-27","Zawody":"World Masters","Ranga_zawodów":"Puchar Świata","Miasto":"Monachium","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Ben Sonnemans","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2000","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"89","Faza_sort":"40"},
+            {"Data":"2000-02-27","Zawody":"World Masters","Ranga_zawodów":"Puchar Świata","Miasto":"Monachium","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Ariel Zeevi","Kraj_PrZeciwnika":"ISR","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2000","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"89","Faza_sort":"50"},
+            {"Data":"2000-02-27","Zawody":"World Masters","Ranga_zawodów":"Puchar Świata","Miasto":"Monachium","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Sung-Ho Jang","Kraj_PrZeciwnika":"KOR","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"2000","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"89","Faza_sort":"60"},
+            {"Data":"2000-03-18","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Anatoli Droga","Kraj_PrZeciwnika":"UKR","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2000","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"90","Faza_sort":"10"},
+            {"Data":"2000-03-18","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Rogier Smulders","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2000","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"90","Faza_sort":"20"},
+            {"Data":"2000-03-18","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Daniel Guerschner","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2000","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"90","Faza_sort":"40"},
+            {"Data":"2000-03-18","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Iveri Jikurauli","Kraj_PrZeciwnika":"GEO","Faza_Turnieju":"półfinał","Wynik_Walki":"L","Rok":"2000","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"90","Faza_sort":"50"},
+            {"Data":"2000-03-18","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Martin Padar","Kraj_PrZeciwnika":"EST","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"L","Rok":"2000","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"90","Faza_sort":"55"},
+            {"Data":"2000-04-01","Zawody":"Grand Prix Holandii","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Bassel El Gharbawy","Kraj_PrZeciwnika":"EGY","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2000","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"91","Faza_sort":"20"},
+            {"Data":"2000-04-01","Zawody":"Grand Prix Holandii","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Radu Ivan","Kraj_PrZeciwnika":"ROU","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2000","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"91","Faza_sort":"40"},
+            {"Data":"2000-04-01","Zawody":"Grand Prix Holandii","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Ivan Vega","Kraj_PrZeciwnika":"ESP","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2000","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"91","Faza_sort":"50"},
+            {"Data":"2000-04-01","Zawody":"Grand Prix Holandii","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Michael Jurack","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"2000","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"91","Faza_sort":"60"},
+            {"Data":"2000-09-16","Zawody":"Igrzyska Olimpijskie","Ranga_zawodów":"Igrzyska olimpijskie","Miasto":"Sydney","Kategoria":"-100","Miejsce":"","Przeciwnik":"Ariel Zeevi","Kraj_PrZeciwnika":"ISR","Faza_Turnieju":"1. runda","Wynik_Walki":"L","Rok":"2000","Miesiąc":"9","Wygrana":"FALSE","Event_ID":"92","Faza_sort":""},
+            {"Data":"2001-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Patrick Nebhuth","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2001","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"93","Faza_sort":"10"},
+            {"Data":"2001-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Martin van den Berg","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2001","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"93","Faza_sort":"20"},
+            {"Data":"2001-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Maksud Abdulkhanov","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2001","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"93","Faza_sort":"40"},
+            {"Data":"2001-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Pawel Sitarsky","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2001","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"93","Faza_sort":"50"},
+            {"Data":"2001-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Elco van der Geest","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"2001","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"93","Faza_sort":"60"},
+            {"Data":"2001-07-26","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Monachium","Kategoria":"-100","Miejsce":"","Przeciwnik":"Lopez","Kraj_PrZeciwnika":"COL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2001","Miesiąc":"7","Wygrana":"TRUE","Event_ID":"94","Faza_sort":"10"},
+            {"Data":"2001-07-26","Zawody":"Mistrzostwa świata","Ranga_zawodów":"Mistrzostwa świata","Miasto":"Monachium","Kategoria":"-100","Miejsce":"","Przeciwnik":"Askhat Zhitkeyev","Kraj_PrZeciwnika":"KAZ","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"2001","Miesiąc":"7","Wygrana":"FALSE","Event_ID":"94","Faza_sort":"20"},
+            {"Data":"2001-09-23","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Opole","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Głodek Marek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2001","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"95","Faza_sort":"10"},
+            {"Data":"2001-09-23","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Opole","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Tomczak Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2001","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"95","Faza_sort":"40"},
+            {"Data":"2001-09-23","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Opole","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Kejza Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2001","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"95","Faza_sort":"50"},
+            {"Data":"2001-09-23","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Opole","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"2001","Miesiąc":"9","Wygrana":"FALSE","Event_ID":"95","Faza_sort":"60"},
+            {"Data":"2001-10-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdynia","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Jaszewski Mariusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2001","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"96","Faza_sort":"40"},
+            {"Data":"2001-10-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdynia","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Kejza Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2001","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"96","Faza_sort":"50"},
+            {"Data":"2001-10-07","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Gdynia","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"2001","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"96","Faza_sort":"60"},
+            {"Data":"2002-02-17","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Rybnik","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Miarka Karol","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2002","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"97","Faza_sort":"10"},
+            {"Data":"2002-02-17","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Rybnik","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Misztal Eugeniusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"97","Faza_sort":"40"},
+            {"Data":"2002-02-17","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Rybnik","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Kejza Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"97","Faza_sort":"50"},
+            {"Data":"2002-02-17","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Rybnik","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Golus Piotr","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"97","Faza_sort":"60"},
+            {"Data":"2002-02-24","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Wuppertal","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Yuri Stepkin","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2002","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"98","Faza_sort":"20"},
+            {"Data":"2002-02-24","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Wuppertal","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Michele Monti","Kraj_PrZeciwnika":"ITA","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"L","Rok":"2002","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"98","Faza_sort":"40"},
+            {"Data":"2002-02-24","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Wuppertal","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Michael Jurack","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"W","Rok":"2002","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"98","Faza_sort":"35"},
+            {"Data":"2002-02-24","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Wuppertal","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Thomas Pille","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"W","Rok":"2002","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"98","Faza_sort":"45"},
+            {"Data":"2002-02-24","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Wuppertal","Kategoria":"-100","Miejsce":"5","Przeciwnik":"Ariel Zeevi","Kraj_PrZeciwnika":"ISR","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"L","Rok":"2002","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"98","Faza_sort":"55"},
+            {"Data":"2002-03-10","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Praga","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Mario Sabino","Kraj_PrZeciwnika":"BRA","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2002","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"99","Faza_sort":"20"},
+            {"Data":"2002-03-10","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Praga","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Ivan Vega","Kraj_PrZeciwnika":"ESP","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"99","Faza_sort":"40"},
+            {"Data":"2002-03-10","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Praga","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Thomas Pille","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"99","Faza_sort":"50"},
+            {"Data":"2002-03-10","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Praga","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Michael Jurack","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"99","Faza_sort":"60"},
+            {"Data":"2002-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"","Przeciwnik":"Bassel El Gharbawy","Kraj_PrZeciwnika":"EGY","Faza_Turnieju":"2","Wynik_Walki":"W","Rok":"2002","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"100","Faza_sort":"20"},
+            {"Data":"2002-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"","Przeciwnik":"Mike Nieuwenhuijs","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"L","Rok":"2002","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"100","Faza_sort":"40"},
+            {"Data":"2002-03-17","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"","Przeciwnik":"Dmitry Kabanov","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"O 9-12 miejsce","Wynik_Walki":"L","Rok":"2002","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"100","Faza_sort":"25"},
+            {"Data":"2002-04-14","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Opole","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Miarka Karol","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2002","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"101","Faza_sort":"20"},
+            {"Data":"2002-04-14","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Opole","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Dudziński Sebastian","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"101","Faza_sort":"40"},
+            {"Data":"2002-04-14","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Opole","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Dudek Piotr","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"101","Faza_sort":"50"},
+            {"Data":"2002-04-14","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Opole","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Kejza Artur","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"2002","Miesiąc":"4","Wygrana":"FALSE","Event_ID":"101","Faza_sort":"60"},
+            {"Data":"2002-05-16","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Maribor","Kategoria":"-100","Miejsce":"","Przeciwnik":"Michael Jurack","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"2002","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"102","Faza_sort":"10"},
+            {"Data":"2002-09-21","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Buural Tsog","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2002","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"103","Faza_sort":"20"},
+            {"Data":"2002-09-21","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Paduch Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"103","Faza_sort":"40"},
+            {"Data":"2002-09-21","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Tomczak Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"103","Faza_sort":"50"},
+            {"Data":"2002-09-21","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Wrocław","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"2002","Miesiąc":"9","Wygrana":"FALSE","Event_ID":"103","Faza_sort":"60"},
+            {"Data":"2002-10-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Opole","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Poździk Jarosław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2002","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"104","Faza_sort":"10"},
+            {"Data":"2002-10-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Opole","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Głodek Marek","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"104","Faza_sort":"40"},
+            {"Data":"2002-10-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Opole","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Misztal Eugeniusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"104","Faza_sort":"50"},
+            {"Data":"2002-10-12","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Opole","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"2002","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"104","Faza_sort":"60"},
+            {"Data":"2003-02-08","Zawody":"Tournoi de Paris","Ranga_zawodów":"Puchar Świata","Miasto":"Paryż","Kategoria":"-100","Miejsce":"","Przeciwnik":"Frédéric Pauper","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"2003","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"105","Faza_sort":"10"},
+            {"Data":"2003-02-23","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Hamburg","Kategoria":"-100","Miejsce":"","Przeciwnik":"Amoussa Habibou","Kraj_PrZeciwnika":"NGR","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2003","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"106","Faza_sort":"10"},
+            {"Data":"2003-02-23","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Hamburg","Kategoria":"-100","Miejsce":"","Przeciwnik":"George Gugava","Kraj_PrZeciwnika":"GEO","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2003","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"106","Faza_sort":"20"},
+            {"Data":"2003-02-23","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Hamburg","Kategoria":"-100","Miejsce":"","Przeciwnik":"Mario Sabino","Kraj_PrZeciwnika":"BRA","Faza_Turnieju":"III runda","Wynik_Walki":"L","Rok":"2003","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"106","Faza_sort":"30"},
+            {"Data":"2003-03-29","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"","Przeciwnik":"Benoît Bournisien","Kraj_PrZeciwnika":"FRA","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2003","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"107","Faza_sort":"10"},
+            {"Data":"2003-03-29","Zawody":"Turniej Warszawski","Ranga_zawodów":"Puchar Świata","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"","Przeciwnik":"Amel Mekic","Kraj_PrZeciwnika":"BIH","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"2003","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"107","Faza_sort":"20"},
+            {"Data":"2003-04-06","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Tomczak Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2003","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"108","Faza_sort":"10"},
+            {"Data":"2003-04-06","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Buural Tsog","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2003","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"108","Faza_sort":"40"},
+            {"Data":"2003-04-06","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Misztal Eugeniusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2003","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"108","Faza_sort":"50"},
+            {"Data":"2003-04-06","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Warszawa","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Smoliniec Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"2003","Miesiąc":"4","Wygrana":"FALSE","Event_ID":"108","Faza_sort":"60"},
+            {"Data":"2003-09-28","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Jastrzębie-Zdrój","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Tomczak Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2003","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"109","Faza_sort":"10"},
+            {"Data":"2003-09-28","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Jastrzębie-Zdrój","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Jaroszewski Przemysław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2003","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"109","Faza_sort":"40"},
+            {"Data":"2003-09-28","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Jastrzębie-Zdrój","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Misztal Eugeniusz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2003","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"109","Faza_sort":"50"},
+            {"Data":"2003-09-28","Zawody":"OTK Seniorów","Ranga_zawodów":"OTK","Miasto":"Jastrzębie-Zdrój","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Zimoląg Grzegorz","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"2003","Miesiąc":"9","Wygrana":"TRUE","Event_ID":"109","Faza_sort":"60"},
+            {"Data":"2003-10-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bydgoszcz","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Tomczak Sławomir","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2003","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"110","Faza_sort":"10"},
+            {"Data":"2003-10-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bydgoszcz","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Cywiński Piotr","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2003","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"110","Faza_sort":"40"},
+            {"Data":"2003-10-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bydgoszcz","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Jaroszewski Przemysław","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2003","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"110","Faza_sort":"50"},
+            {"Data":"2003-10-18","Zawody":"Mistrzostwa Polski","Ranga_zawodów":"Mistrzostwa Polski","Miasto":"Bydgoszcz","Kategoria":"-100","Miejsce":"1","Przeciwnik":"Sitarski Paweł","Kraj_PrZeciwnika":"POL","Faza_Turnieju":"finał","Wynik_Walki":"W","Rok":"2003","Miesiąc":"10","Wygrana":"TRUE","Event_ID":"110","Faza_sort":"60"},
+            {"Data":"2004-01-25","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Moskwa","Kategoria":"-100","Miejsce":"","Przeciwnik":"Ruslan Mashurenko","Kraj_PrZeciwnika":"UKR","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"2004","Miesiąc":"1","Wygrana":"FALSE","Event_ID":"111","Faza_sort":"10"},
+            {"Data":"2004-02-15","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Budapeszt","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Mario Sabino","Kraj_PrZeciwnika":"BRA","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2004","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"112","Faza_sort":"10"},
+            {"Data":"2004-02-15","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Budapeszt","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Rupert Riess","Kraj_PrZeciwnika":"AUT","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2004","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"112","Faza_sort":"20"},
+            {"Data":"2004-02-15","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Budapeszt","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Zoltán Palkovacs","Kraj_PrZeciwnika":"SVK","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"L","Rok":"2004","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"112","Faza_sort":"40"},
+            {"Data":"2004-02-15","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Budapeszt","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Takamasa Anai","Kraj_PrZeciwnika":"JPN","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"W","Rok":"2004","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"112","Faza_sort":"35"},
+            {"Data":"2004-02-15","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Budapeszt","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Dániel Hadfi","Kraj_PrZeciwnika":"HUN","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"L","Rok":"2004","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"112","Faza_sort":"45"},
+            {"Data":"2004-02-22","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Hamburg","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Keiji Suzuki","Kraj_PrZeciwnika":"JPN","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"2004","Miesiąc":"2","Wygrana":"FALSE","Event_ID":"113","Faza_sort":"10"},
+            {"Data":"2004-02-22","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Hamburg","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Daniel Guerschner","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"O 9-12 miejsce","Wynik_Walki":"W","Rok":"2004","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"113","Faza_sort":"25"},
+            {"Data":"2004-02-22","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Hamburg","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Ihar Makarau","Kraj_PrZeciwnika":"BLR","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"W","Rok":"2004","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"113","Faza_sort":"35"},
+            {"Data":"2004-02-22","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Hamburg","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Ryu Mijalkovic","Kraj_PrZeciwnika":"SRB","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"W","Rok":"2004","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"113","Faza_sort":"45"},
+            {"Data":"2004-02-22","Zawody":"German World Open","Ranga_zawodów":"Puchar Świata","Miasto":"Hamburg","Kategoria":"-100","Miejsce":"3","Przeciwnik":"Michael Jurack","Kraj_PrZeciwnika":"GER","Faza_Turnieju":"O 3. miejsce","Wynik_Walki":"W","Rok":"2004","Miesiąc":"2","Wygrana":"TRUE","Event_ID":"113","Faza_sort":"55"},
+            {"Data":"2004-03-14","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Praga","Kategoria":"-100","Miejsce":"","Przeciwnik":"Vladimir Starcencov","Kraj_PrZeciwnika":"MDA","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2004","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"114","Faza_sort":"10"},
+            {"Data":"2004-03-14","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Praga","Kategoria":"-100","Miejsce":"","Przeciwnik":"Elco van der Geest","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"2004","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"114","Faza_sort":"20"},
+            {"Data":"2004-03-21","Zawody":"Turniej A-Tournament Dutch Open","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Ryu Mijalkovic","Kraj_PrZeciwnika":"SRB","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2004","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"115","Faza_sort":"10"},
+            {"Data":"2004-03-21","Zawody":"Turniej A-Tournament Dutch Open","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Salih Tufan Durmus","Kraj_PrZeciwnika":"TUR","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2004","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"115","Faza_sort":"20"},
+            {"Data":"2004-03-21","Zawody":"Turniej A-Tournament Dutch Open","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Yuri Stepkin","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"L","Rok":"2004","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"115","Faza_sort":"40"},
+            {"Data":"2004-03-21","Zawody":"Turniej A-Tournament Dutch Open","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Danny Meeuwsen","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"O 7-8 miejsce","Wynik_Walki":"W","Rok":"2004","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"115","Faza_sort":"35"},
+            {"Data":"2004-03-21","Zawody":"Turniej A-Tournament Dutch Open","Ranga_zawodów":"Puchar Świata","Miasto":"Rotterdam","Kategoria":"-100","Miejsce":"7","Przeciwnik":"Elco van der Geest","Kraj_PrZeciwnika":"NED","Faza_Turnieju":"O 5-6 miejsce","Wynik_Walki":"L","Rok":"2004","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"115","Faza_sort":"45"},
+            {"Data":"2004-03-28","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Mińsk","Kategoria":"-100","Miejsce":"","Przeciwnik":"Tomás Kobza","Kraj_PrZeciwnika":"CZE","Faza_Turnieju":"I runda","Wynik_Walki":"W","Rok":"2004","Miesiąc":"3","Wygrana":"TRUE","Event_ID":"116","Faza_sort":"10"},
+            {"Data":"2004-03-28","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Mińsk","Kategoria":"-100","Miejsce":"","Przeciwnik":"Maxim Bryanov","Kraj_PrZeciwnika":"RUS","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"2004","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"116","Faza_sort":"20"},
+            {"Data":"2004-03-28","Zawody":"Puchar Świata","Ranga_zawodów":"Puchar Świata","Miasto":"Mińsk","Kategoria":"-100","Miejsce":"","Przeciwnik":"Askhat Zhitkeyev","Kraj_PrZeciwnika":"KAZ","Faza_Turnieju":"O 9-12 miejsce","Wynik_Walki":"L","Rok":"2004","Miesiąc":"3","Wygrana":"FALSE","Event_ID":"116","Faza_sort":"25"},
+            {"Data":"2004-04-04","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Tbilisi","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Dimitri Turashvili","Kraj_PrZeciwnika":"MDA","Faza_Turnieju":"II runda","Wynik_Walki":"W","Rok":"2004","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"117","Faza_sort":"20"},
+            {"Data":"2004-04-04","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Tbilisi","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Ivan Vega","Kraj_PrZeciwnika":"ESP","Faza_Turnieju":"ćwierćfinał","Wynik_Walki":"W","Rok":"2004","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"117","Faza_sort":"40"},
+            {"Data":"2004-04-04","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Tbilisi","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Amel Mekic","Kraj_PrZeciwnika":"BIH","Faza_Turnieju":"półfinał","Wynik_Walki":"W","Rok":"2004","Miesiąc":"4","Wygrana":"TRUE","Event_ID":"117","Faza_sort":"50"},
+            {"Data":"2004-04-04","Zawody":"Turniej A-Tournament","Ranga_zawodów":"Puchar Świata","Miasto":"Tbilisi","Kategoria":"-100","Miejsce":"2","Przeciwnik":"Movlud Miraliyev","Kraj_PrZeciwnika":"AZE","Faza_Turnieju":"finał","Wynik_Walki":"L","Rok":"2004","Miesiąc":"4","Wygrana":"FALSE","Event_ID":"117","Faza_sort":"60"},
+            {"Data":"2004-05-14","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Bukareszt","Kategoria":"-100","Miejsce":"","Przeciwnik":"Antal Kovács","Kraj_PrZeciwnika":"HUN","Faza_Turnieju":"II runda","Wynik_Walki":"L","Rok":"2004","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"118","Faza_sort":"20"},
+            {"Data":"2004-05-14","Zawody":"Mistrzostwa Europy","Ranga_zawodów":"Mistrzostwa Europy","Miasto":"Bukareszt","Kategoria":"-100","Miejsce":"","Przeciwnik":"Zoltán Palkovacs","Kraj_PrZeciwnika":"SVK","Faza_Turnieju":"O 13-16 miejsce","Wynik_Walki":"L","Rok":"2004","Miesiąc":"5","Wygrana":"FALSE","Event_ID":"118","Faza_sort":"15"},
+            {"Data":"2004-06-05","Zawody":"European Championships for Clubs","Ranga_zawodów":"Klubowe Mistrzostwa Europy","Miasto":"Abensberg","Kategoria":"-100","Miejsce":"","Przeciwnik":"Dmitri Budolin","Kraj_PrZeciwnika":"EST","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"2004","Miesiąc":"6","Wygrana":"FALSE","Event_ID":"119","Faza_sort":"10"},
+            {"Data":"2004-06-05","Zawody":"European Championships for Clubs","Ranga_zawodów":"Klubowe Mistrzostwa Europy","Miasto":"Abensberg","Kategoria":"+100","Miejsce":"","Przeciwnik":"Indrek Pertelson","Kraj_PrZeciwnika":"EST","Faza_Turnieju":"I runda","Wynik_Walki":"L","Rok":"2004","Miesiąc":"6","Wygrana":"FALSE","Event_ID":"119","Faza_sort":"10"}
+        ];
+
+        // Przetwarzanie danych
+        fightsData = excelData.map(row => {
+            let data = row.Data || '';
+            return {
+                data,
+                zawody: row.Zawody || '',
+                ranga: row.Ranga_zawodów || '',
+                miasto: row.Miasto || '',
+                kategoria: row.Kategoria || '',
+                miejsce: row.Miejsce || '',
+                przeciwnik: row.Przeciwnik || '',
+                kraj: row.Kraj_PrZeciwnika || '',
+                faza: row.Faza_Turnieju || '',
+                wynik: row.Wynik_Walki || '',
+                rok: row.Rok || '',
+                miesiac: row.Miesiąc || '',
+                wygrana: row.Wygrana === 'TRUE',
+                event_id: row.Event_ID || '',
+                faza_sort: row.Faza_sort !== '' ? parseInt(row.Faza_sort) : 0
+            };
+        }).filter(row => row.zawody && row.zawody.trim() !== '');
+
+        // FUNKCJE POMOCNICZE
+        function formatDisplayDate(dateString) {
+            if (!dateString) return 'brak daty';
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return dateString;
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                return `${day}.${month}.${year}`;
+            } catch (e) { return dateString; }
+        }
+        function getMedalIcon(miejsce) {
+            if (!miejsce) return '';
+            const p = parseInt(miejsce);
+            if (isNaN(p)) return '';
+            if (p === 1) return '🥇';
+            if (p === 2) return '🥈';
+            if (p === 3) return '🥉';
+            return '';
+        }
+        function formatPlace(miejsce) {
+            if (!miejsce) return 'Brak danych';
+            const p = parseInt(miejsce);
+            if (isNaN(p)) return miejsce;
+            if (p === 1) return '1. miejsce';
+            if (p === 2) return '2. miejsce';
+            if (p === 3) return '3. miejsce';
+            return `${p}. miejsce`;
+        }
+        function getFlagEmoji(countryCode) {
+            return countryFlags[countryCode] || '🏳️';
+        }
+
+        // GŁÓWNE FUNKCJE
+        function showEventFights(eventId) {
+            document.getElementById('head-to-head-section').style.display = 'none';
+            document.getElementById('filters-section').style.display = 'none';
+            document.getElementById('stats-section').style.display = 'none';
+            document.getElementById('sort-section').style.display = 'none';
+            document.getElementById('yearly-stats-section').style.display = 'none';
+            document.getElementById('rankings-stats-section').style.display = 'none';
+            document.getElementById('events-container').style.display = 'block';
+            currentEventFilter = eventId;
+            const eventFights = fightsData.filter(f => f.event_id === eventId);
+            displayFights(eventFights);
+        }
+
+        function displayFights(fights) {
+            const eventsContainer = document.getElementById('events-container');
+            eventsContainer.innerHTML = '';
+            if (fights.length === 0) {
+                eventsContainer.innerHTML = '<div class="no-results">Brak walk spełniających kryteria wyszukiwania</div>';
+                updateStats(fights);
+                return;
+            }
+            const events = {};
+            fights.forEach(fight => {
+                const eventId = fight.event_id || fight.zawody + '_' + fight.data;
+                if (!events[eventId]) {
+                    events[eventId] = {
+                        event_id: eventId,
+                        zawody: fight.zawody,
+                        ranga: fight.ranga,
+                        miasto: fight.miasto,
+                        data: fight.data,
+                        rok: fight.rok,
+                        miejsce: fight.miejsce,
+                        fights: []
+                    };
+                }
+                events[eventId].fights.push(fight);
+            });
+            const sortedEvents = Object.values(events).sort((a, b) => {
+                const dateA = a.data ? new Date(a.data) : new Date(a.rok || 0);
+                const dateB = b.data ? new Date(b.data) : new Date(b.rok || 0);
+                return sortOrder === 'asc' ? dateA - dateB : dateB - dateA;
+            });
+            sortedEvents.forEach(event => {
+                const eventElement = document.createElement('div');
+                eventElement.className = 'event';
+                const totalFights = event.fights.length;
+                const wins = event.fights.filter(f => f.wynik === 'W').length;
+                const losses = event.fights.filter(f => f.wynik === 'L').length;
+                const winRate = totalFights > 0 ? Math.round((wins / totalFights) * 100) : 0;
+                const eventHeader = document.createElement('div');
+                eventHeader.className = 'event-header';
+                eventHeader.innerHTML = `
+                    <div>
+                        <div class="event-title">
+                            ${event.zawody}
+                            <span class="event-medal">${getMedalIcon(event.miejsce)}</span>
+                            <span> - ${formatPlace(event.miejsce)}</span>
+                        </div>
+                        <div class="event-details">
+                            <span><i class="fas fa-map-marker-alt"></i> ${event.miasto || 'Brak danych'}</span>
+                            <span><i class="fas fa-calendar"></i> ${formatDisplayDate(event.data)}</span>
+                            <span><i class="fas fa-weight-hanging"></i> ${event.fights[0].kategoria || 'Brak kategorii'}</span>
+                        </div>
+                    </div>
+                    <div class="event-stats">
+                        <div class="event-stat">
+                            <i class="fas fa-fist-raised"></i> ${totalFights} walk
+                        </div>
+                        <div class="event-stat">
+                            <i class="fas fa-trophy" style="color: #2ecc71"></i> ${wins} wygranych
+                        </div>
+                        <div class="event-stat">
+                            <i class="fas fa-times" style="color: #e74c3c"></i> ${losses} przegranych
+                        </div>
+                        <div class="event-stat">
+                            <i class="fas fa-percentage"></i> ${winRate}% skuteczności
+                        </div>
+                    </div>
+                `;
+                const fightsList = document.createElement('div');
+                fightsList.className = 'fights-list';
+                event.fights.sort((a, b) => (a.faza_sort || 0) - (b.faza_sort || 0));
+                event.fights.forEach(fight => {
+                    const flag = getFlagEmoji(fight.kraj);
+                    const resultClass = fight.wynik === 'W' ? 'win' : (fight.wynik === 'L' ? 'loss' : 'unknown');
+                    const resultIcon = fight.wynik === 'W' ? '<i class="fas fa-thumbs-up"></i>' : (fight.wynik === 'L' ? '<i class="fas fa-thumbs-down"></i>' : '<i class="fas fa-question"></i>');
+                    const opponentDisplay = fight.przeciwnik ? 
+                        `<span class="fight-opponent" data-opponent="${fight.przeciwnik}">
+                            <i class="fas fa-user"></i> ${fight.przeciwnik} ${flag}
+                         </span>` :
+                        `<i class="fas fa-user"></i> Nieznany ${flag}`;
+                    const fightElement = document.createElement('div');
+                    fightElement.className = 'fight';
+                    fightElement.innerHTML = `
+                        <div class="fight-result ${resultClass}">${resultIcon}</div>
+                        <div class="fight-details">
+                            <div>${opponentDisplay}</div>
+                            <div class="fight-info">
+                                <span class="fight-phase">${fight.faza || 'Brak danych'}</span>
+                                <span><i class="fas fa-calendar"></i> ${formatDisplayDate(fight.data)}</span>
+                            </div>
+                        </div>
+                    `;
+                    fightsList.appendChild(fightElement);
+                });
+                eventHeader.addEventListener('click', () => {
+                    fightsList.classList.toggle('show');
+                });
+                eventElement.appendChild(eventHeader);
+                eventElement.appendChild(fightsList);
+                eventsContainer.appendChild(eventElement);
+            });
+            updateStats(fights);
+            setupOpponentClickListeners();
+            if (currentEventFilter) {
+                const backButton = document.createElement('button');
+                backButton.className = 'back-button';
+                backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Powrót do wszystkich walk';
+                backButton.onclick = () => {
+                    currentEventFilter = null;
+                    document.getElementById('filters-section').style.display = 'grid';
+                    document.getElementById('stats-section').style.display = 'grid';
+                    document.getElementById('sort-section').style.display = 'flex';
+                    document.getElementById('yearly-stats-section').style.display = 'block';
+                    document.getElementById('rankings-stats-section').style.display = 'block';
+                    displayFights(fightsData);
+                };
+                eventsContainer.insertBefore(backButton, eventsContainer.firstChild);
+            }
+        }
+
+        function updateStats(fights) {
+            const totalFights = fights.length;
+            const wins = fights.filter(f => f.wynik === 'W').length;
+            const losses = fights.filter(f => f.wynik === 'L').length;
+            const winRate = totalFights > 0 ? ((wins / totalFights) * 100).toFixed(1) : 0;
+            const statsContainer = document.getElementById('stats-section');
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${totalFights}</div>
+                    <div class="stat-label">Wszystkie walki</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="stat-card wins">
+                    <div class="stat-value">${wins}</div>
+                    <div class="stat-label">Wygrane</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${totalFights > 0 ? (wins / totalFights) * 100 : 0}%"></div>
+                    </div>
+                </div>
+                <div class="stat-card losses">
+                    <div class="stat-value">${losses}</div>
+                    <div class="stat-label">Przegrane</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${totalFights > 0 ? (losses / totalFights) * 100 : 0}%"></div>
+                    </div>
+                </div>
+                <div class="stat-card rate">
+                    <div class="stat-value">${winRate}%</div>
+                    <div class="stat-label">Procent wygranych</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${winRate}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateYearlyStats() {
+            const timelineContainer = document.getElementById('yearly-timeline');
+            timelineContainer.innerHTML = '';
+            const yearlyData = {};
+            fightsData.forEach(fight => {
+                const year = fight.rok;
+                if (!yearlyData[year]) yearlyData[year] = [];
+                yearlyData[year].push(fight);
+            });
+            const years = Object.keys(yearlyData).sort((a, b) => a - b);
+            years.forEach((year, index) => {
+                const yearFights = yearlyData[year];
+                const totalFights = yearFights.length;
+                const wins = yearFights.filter(f => f.wynik === 'W').length;
+                const losses = yearFights.filter(f => f.wynik === 'L').length;
+                const winRate = totalFights > 0 ? ((wins / totalFights) * 100).toFixed(1) : 0;
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                timelineItem.innerHTML = `
+                    <div class="timeline-content">
+                        <div class="timeline-year">
+                            <i class="fas fa-calendar-alt"></i> ${year} rok
+                        </div>
+                        <div><strong>Walki:</strong> ${totalFights}</div>
+                        <div><strong>Wygrane:</strong> ${wins}</div>
+                        <div><strong>Przegrane:</strong> ${losses}</div>
+                        <div><strong>Skuteczność:</strong> ${winRate}%</div>
+                        <div class="progress-bar" style="margin-top: 10px;">
+                            <div class="progress-fill" style="width: ${winRate}%"></div>
+                        </div>
+                    </div>
+                `;
+                timelineContainer.appendChild(timelineItem);
+            });
+        }
+
+        function updateRankingsStats() {
+            const rankingsContainer = document.getElementById('rankings-container');
+            rankingsContainer.innerHTML = '';
+            const eventsByRanking = {};
+            fightsData.forEach(fight => {
+                const ranking = fight.ranga || 'Inne';
+                const eventId = fight.event_id || fight.zawody + '_' + fight.data;
+                if (!eventsByRanking[ranking]) {
+                    eventsByRanking[ranking] = {};
+                }
+                if (!eventsByRanking[ranking][eventId]) {
+                    eventsByRanking[ranking][eventId] = {
+                        event_id: eventId,
+                        zawody: fight.zawody,
+                        data: fight.data,
+                        miejsce: fight.miejsce,
+                        fights: []
+                    };
+                }
+                eventsByRanking[ranking][eventId].fights.push(fight);
+            });
+            Object.keys(eventsByRanking).sort().forEach(ranking => {
+                const events = Object.values(eventsByRanking[ranking]);
+                let gold = 0, silver = 0, bronze = 0;
+                events.forEach(event => {
+                    const place = parseInt(event.miejsce);
+                    if (!isNaN(place)) {
+                        if (place === 1) gold++;
+                        else if (place === 2) silver++;
+                        else if (place === 3) bronze++;
+                    }
+                });
+                const rankingElement = document.createElement('div');
+                rankingElement.className = 'ranking-category';
+                rankingElement.innerHTML = `
+                    <div class="ranking-header">
+                        <div class="ranking-title">
+                            <i class="fas fa-flag"></i> ${ranking}
+                        </div>
+                        <div class="ranking-medals">
+                            <div class="medal-count">
+                                <span class="event-medal-badge gold">${gold}</span>
+                                <span>Złote</span>
+                            </div>
+                            <div class="medal-count">
+                                <span class="event-medal-badge silver">${silver}</span>
+                                <span>Srebrne</span>
+                            </div>
+                            <div class="medal-count">
+                                <span class="event-medal-badge bronze">${bronze}</span>
+                                <span>Brązowe</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ranking-details">
+                    </div>
+                `;
+                const rankingDetails = rankingElement.querySelector('.ranking-details');
+                events.sort((a, b) => {
+                    const dateA = a.data ? new Date(a.data) : new Date(0);
+                    const dateB = b.data ? new Date(b.data) : new Date(0);
+                    return dateB - dateA;
+                });
+                events.forEach(event => {
+                    const place = parseInt(event.miejsce);
+                    let medalClass = '';
+                    let medalText = '';
+                    if (!isNaN(place)) {
+                        if (place === 1) { medalClass = 'gold'; medalText = '🥇'; }
+                        else if (place === 2) { medalClass = 'silver'; medalText = '🥈'; }
+                        else if (place === 3) { medalClass = 'bronze'; medalText = '🥉'; }
+                    }
+                    const eventElement = document.createElement('div');
+                    eventElement.className = 'ranking-event';
+                    const eventName = `${event.zawody} - ${formatDisplayDate(event.data)}`;
+                    eventElement.innerHTML = `
+                        <div class="event-name">
+                            <span class="event-link" data-event-id="${event.event_id}">${eventName}</span>
+                        </div>
+                        <div class="event-medal-badge ${medalClass}">${medalText}</div>
+                    `;
+                    rankingDetails.appendChild(eventElement);
+                });
+                rankingElement.querySelector('.ranking-header').addEventListener('click', () => {
+                    rankingDetails.classList.toggle('show');
+                });
+                rankingsContainer.appendChild(rankingElement);
+            });
+            document.querySelectorAll('.event-link').forEach(el => {
+                el.addEventListener('click', function() {
+                    const eventId = this.getAttribute('data-event-id');
+                    showEventFights(eventId);
+                });
+            });
+        }
+
+        function filterFights() {
+            if (currentEventFilter) return;
+            const tournamentType = document.getElementById('tournament-type').value;
+            const weightCategory = document.getElementById('weight-category').value;
+            const year = document.getElementById('year').value;
+            const country = document.getElementById('country').value;
+            const result = document.getElementById('result').value;
+            const search = document.getElementById('search').value.toLowerCase();
+            let filteredFights = fightsData;
+            if (tournamentType !== 'all') {
+                filteredFights = filteredFights.filter(f => f.ranga === tournamentType);
+            }
+            if (weightCategory !== 'all') {
+                filteredFights = filteredFights.filter(f => f.kategoria === weightCategory);
+            }
+            if (year !== 'all') {
+                filteredFights = filteredFights.filter(f => f.rok == year);
+            }
+            if (country !== 'all') {
+                filteredFights = filteredFights.filter(f => f.kraj === country);
+            }
+            if (result !== 'all') {
+                filteredFights = filteredFights.filter(f => f.wynik === result);
+            }
+            if (search) {
+                filteredFights = filteredFights.filter(f => 
+                    (f.zawody && f.zawody.toLowerCase().includes(search)) || 
+                    (f.przeciwnik && f.przeciwnik.toLowerCase().includes(search)) ||
+                    (f.miasto && f.miasto.toLowerCase().includes(search)) ||
+                    (f.kraj && f.kraj.toLowerCase().includes(search)) ||
+                    (f.faza && f.faza.toLowerCase().includes(search))
+                );
+            }
+            displayFights(filteredFights);
+        }
+
+        function setupOpponentClickListeners() {
+            const opponentElements = document.querySelectorAll('.fight-opponent');
+            opponentElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    const opponentName = this.getAttribute('data-opponent');
+                    showHeadToHead(opponentName);
+                });
+            });
+        }
+
+        function showHeadToHead(opponentName) {
+            document.getElementById('events-container').style.display = 'none';
+            document.getElementById('filters-section').style.display = 'none';
+            document.getElementById('stats-section').style.display = 'none';
+            document.getElementById('sort-section').style.display = 'none';
+            document.getElementById('yearly-stats-section').style.display = 'none';
+            document.getElementById('rankings-stats-section').style.display = 'none';
+            document.getElementById('head-to-head-section').style.display = 'block';
+            document.getElementById('opponent-name').textContent = opponentName;
+            const headToHeadFights = fightsData.filter(f => f.przeciwnik === opponentName);
+            headToHeadFights.sort((a, b) => {
+                const dateA = a.data ? new Date(a.data) : new Date(a.rok || 0);
+                const dateB = b.data ? new Date(b.data) : new Date(b.rok || 0);
+                return dateA - dateB;
+            });
+            updateHeadToHeadStats(headToHeadFights, opponentName);
+            displayHeadToHeadFights(headToHeadFights);
+        }
+
+        function updateHeadToHeadStats(fights, opponentName) {
+            const totalFights = fights.length;
+            const wins = fights.filter(f => f.wynik === 'W').length;
+            const losses = fights.filter(f => f.wynik === 'L').length;
+            const winRate = totalFights > 0 ? ((wins / totalFights) * 100).toFixed(1) : 0;
+            const statsContainer = document.getElementById('head-to-head-stats');
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${totalFights}</div>
+                    <div class="stat-label">Łączne walki</div>
+                </div>
+                <div class="stat-card wins">
+                    <div class="stat-value">${wins}</div>
+                    <div class="stat-label">Wygrane Nastuli</div>
+                </div>
+                <div class="stat-card losses">
+                    <div class="stat-value">${losses}</div>
+                    <div class="stat-label">Wygrane ${opponentName}</div>
+                </div>
+                <div class="stat-card rate">
+                    <div class="stat-value">${winRate}%</div>
+                    <div class="stat-label">Skuteczność Nastuli</div>
+                </div>
+            `;
+        }
+
+        function displayHeadToHeadFights(fights) {
+            const fightsContainer = document.getElementById('head-to-head-fights');
+            fightsContainer.innerHTML = '';
+            if (fights.length === 0) {
+                fightsContainer.innerHTML = '<div class="no-results">Brak walk z tym przeciwnikiem</div>';
+                return;
+            }
+            fights.forEach(fight => {
+                const flag = getFlagEmoji(fight.kraj);
+                const fightElement = document.createElement('div');
+                fightElement.className = 'fight';
+                const resultClass = fight.wynik === 'W' ? 'win' : (fight.wynik === 'L' ? 'loss' : 'unknown');
+                const resultIcon = fight.wynik === 'W' ? '<i class="fas fa-thumbs-up"></i>' : (fight.wynik === 'L' ? '<i class="fas fa-thumbs-down"></i>' : '<i class="fas fa-question"></i>');
+                const eventLink = `<span class="event-link" data-event-id="${fight.event_id}">${fight.zawody}</span>`;
+                fightElement.innerHTML = `
+                    <div class="fight-result ${resultClass}">${resultIcon}</div>
+                    <div class="fight-details">
+                        <div><strong>${eventLink}</strong> - ${fight.miasto || 'Brak danych'} ${flag}</div>
+                        <div class="fight-info">
+                            <span class="fight-phase">${fight.faza || 'Brak danych'}</span>
+                            <span><i class="fas fa-weight-hanging"></i> ${fight.kategoria}</span>
+                            <span><i class="fas fa-calendar"></i> ${formatDisplayDate(fight.data)}</span>
+                        </div>
+                    </div>
+                `;
+                fightsContainer.appendChild(fightElement);
+            });
+            document.querySelectorAll('.event-link').forEach(el => {
+                el.addEventListener('click', function() {
+                    const eventId = this.getAttribute('data-event-id');
+                    showEventFights(eventId);
+                });
+            });
+        }
+
+        function populateFilters() {
+            const tournamentTypes = [...new Set(fightsData.map(f => f.ranga).filter(Boolean))].sort();
+            const weightCategories = [...new Set(fightsData.map(f => f.kategoria).filter(Boolean))].sort();
+            const years = [...new Set(fightsData.map(f => f.rok).filter(Boolean))].sort((a, b) => a - b);
+            const countries = [...new Set(fightsData.map(f => f.kraj).filter(Boolean))].sort();
+            const tournamentTypeSelect = document.getElementById('tournament-type');
+            const weightCategorySelect = document.getElementById('weight-category');
+            const yearSelect = document.getElementById('year');
+            const countrySelect = document.getElementById('country');
+            tournamentTypeSelect.innerHTML = '<option value="all">Wszystkie</option>';
+            weightCategorySelect.innerHTML = '<option value="all">Wszystkie</option>';
+            yearSelect.innerHTML = '<option value="all">Wszystkie</option>';
+            countrySelect.innerHTML = '<option value="all">Wszystkie</option>';
+            tournamentTypes.forEach(type => {
+                const option = document.createElement('option');
+                option.value = type;
+                option.textContent = type;
+                tournamentTypeSelect.appendChild(option);
+            });
+            weightCategories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                weightCategorySelect.appendChild(option);
+            });
+            years.forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearSelect.appendChild(option);
+            });
+            countries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country;
+                option.textContent = country;
+                countrySelect.appendChild(option);
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('tournament-type').addEventListener('change', filterFights);
+            document.getElementById('weight-category').addEventListener('change', filterFights);
+            document.getElementById('year').addEventListener('change', filterFights);
+            document.getElementById('country').addEventListener('change', filterFights);
+            document.getElementById('result').addEventListener('change', filterFights);
+            document.getElementById('search').addEventListener('input', filterFights);
+            document.getElementById('sort-oldest').addEventListener('click', function() {
+                if (sortOrder !== 'asc') {
+                    sortOrder = 'asc';
+                    this.classList.add('active');
+                    document.getElementById('sort-newest').classList.remove('active');
+                    displayFights(currentEventFilter ? fightsData.filter(f => f.event_id === currentEventFilter) : fightsData);
+                }
+            });
+            document.getElementById('sort-newest').addEventListener('click', function() {
+                if (sortOrder !== 'desc') {
+                    sortOrder = 'desc';
+                    this.classList.add('active');
+                    document.getElementById('sort-oldest').classList.remove('active');
+                    displayFights(currentEventFilter ? fightsData.filter(f => f.event_id === currentEventFilter) : fightsData);
+                }
+            });
+            document.getElementById('back-button').addEventListener('click', function() {
+                currentEventFilter = null;
+                document.getElementById('head-to-head-section').style.display = 'none';
+                document.getElementById('events-container').style.display = 'block';
+                document.getElementById('filters-section').style.display = 'grid';
+                document.getElementById('stats-section').style.display = 'grid';
+                document.getElementById('sort-section').style.display = 'flex';
+                document.getElementById('yearly-stats-section').style.display = 'block';
+                document.getElementById('rankings-stats-section').style.display = 'block';
+                displayFights(fightsData);
+            });
+        }
+
+        // Inicjalizacja
+        document.addEventListener('DOMContentLoaded', () => {
+            populateFilters();
+            displayFights(fightsData);
+            setupEventListeners();
+            updateYearlyStats();
+            updateRankingsStats();
+            document.getElementById('loading-message').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
